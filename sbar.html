@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0A84FF" />
+  <title>FY1 Tracker • SBAR</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SBAR</h1>
+      <p class="subtitle">Clipboard-ready • No identifiers</p>
+    </div>
+    <div class="row">
+      <a href="index.html" class="btn btn-ghost btn-small" style="text-decoration:none;">Home</a>
+      <a href="list.html" class="btn btn-ghost btn-small" style="text-decoration:none;">List</a>
+    </div>
+  </header>
+
+  <section class="card warning">
+    <p><strong>Privacy:</strong> Keep this anonymised. No patient identifiers.</p>
+  </section>
+
+  <main class="grid2">
+    <section class="card">
+      <h2>Build SBAR</h2>
+      <label>Situation
+        <textarea id="s" rows="3" placeholder="e.g. Ward 5 bed 12: worsening oxygen requirement"></textarea>
+      </label>
+      <label>Background
+        <textarea id="b" rows="3" placeholder="e.g. Admitted with CAP, day 2 antibiotics"></textarea>
+      </label>
+      <label>Assessment
+        <textarea id="a" rows="3" placeholder="e.g. RR 28, sats 90% on 6L, febrile"></textarea>
+      </label>
+      <label>Recommendation
+        <textarea id="r" rows="3" placeholder="e.g. Please review urgently / consider ABG / CXR / escalation"></textarea>
+      </label>
+
+      <div class="row">
+        <button id="copySbar" class="btn btn-primary" type="button">Copy SBAR</button>
+        <button id="clearSbar" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+      <p class="small muted">This copies plain text to clipboard for calls/messages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Preview</h2>
+      <pre id="preview" class="pre"></pre>
+    </section>
+  </main>
+
+  <script src="sbar.js"></script>
+</body>
+</html>

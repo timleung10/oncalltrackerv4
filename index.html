@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0A84FF" />
+  <title>FY1 Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>FY1 Tracker</h1>
+      <p class="subtitle">Local-only • Offline • No cloud</p>
+      <p class="small muted" data-version="1">Build 20.20</p>
+    </div>
+    <div class="row">
+      <a href="list.html" class="btn btn-ghost btn-small" style="text-decoration:none;">Open list</a>
+    </div>
+  </header>
+
+  <section class="card warning">
+    <p><strong>Privacy:</strong> Do <strong>NOT</strong> enter patient names, NHS numbers, DOB, addresses, or identifiable details.</p>
+    <p class="small muted">Use ward/bed + anonymised summary only (e.g. “?CAP day 2”, “AKI improving”).</p>
+  </section>
+
+  <main class="dash">
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0;">What now?</h2>
+        <button id="refreshNow" class="btn btn-ghost btn-small" type="button">Refresh</button>
+      </div>
+      <p class="small muted" style="margin-top:6px;">Top 3 suggestions based on uncalled bleeps, urgency, review-by, and time.</p>
+      <ol id="top3" class="top3"></ol>
+      <div class="row" style="margin-top:10px;">
+        <button id="openListBtn" class="btn btn-primary" type="button">Open full list</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Quick actions</h2>
+      <div class="grid2buttons">
+        <button id="addJobBtn" class="btn btn-primary" type="button">➕ Add job</button>
+        <button id="addBleepBtn" class="btn btn-primary" type="button">📟 Add bleep</button>
+        <button id="handoverBtnDash" class="btn btn-ghost" type="button">📄 Handover</button>
+        <button id="arrestBtn" class="btn btn-ghost" type="button">🚨 Arrest scribe</button>
+        <button id="sbarBtn" class="btn btn-ghost" type="button">📞 SBAR</button>
+        <button id="endShiftBtn" class="btn btn-danger" type="button">End shift (wipe)</button>
+      </div>
+      <p class="small muted" style="margin-top:10px;">Tip: use the list screen for editing, progress logging, and review-by times.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Handover list</h2>
+      <p class="small muted">Items you’ve marked “Include in handover” appear here.</p>
+      <ul id="handoverMini" class="list"></ul>
+      <p id="handoverMiniEmpty" class="muted small" hidden>No handover items yet.</p>
+      <div class="row" style="margin-top:10px;">
+        <button id="openHandoverBtn" class="btn btn-ghost" type="button">Open handover sheet</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer small muted">
+    <p>On iPhone: Safari → Share → <strong>Add to Home Screen</strong>.</p>
+  </footer>
+
+  <script src="dashboard.js?v=20.20"></script>
+
+  <div id="editorModal" class="modal" hidden>
+    <div class="modalBackdrop" data-modal="close"></div>
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="row between" style="margin-bottom:10px;">
+        <h2 id="editorTitle" style="margin:0; font-size:1.05rem;">Edit</h2>
+        <button class="btn btn-ghost btn-small" type="button" data-modal="close">Close</button>
+      </div>
+
+      <div id="editorBody"></div>
+
+      <div class="row" style="margin-top:12px; gap:10px; justify-content:flex-end;">
+        <button id="editorSaveBtn" class="btn btn-primary" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
